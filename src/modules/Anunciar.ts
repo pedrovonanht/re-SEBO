@@ -5,6 +5,7 @@ import Livro from "../classes/livro.ts";
 import Revista from "../classes/revista.ts";
 import type { Item } from "../classes/item.ts";
 import type { Conta } from "../classes/conta.ts";
+import Editora from "../classes/editora.ts";
 
 const prompt = PromptSync({ sigint: true });
 
@@ -68,7 +69,9 @@ function criarLivro(nome: string, descricao: string): Livro {
 }
 
 function criarRevista(nome: string, descricao: string): Revista {
-  const editora: string = prompt("Editora: ") ?? "";
+  const editoraNome: string = prompt("Nome da Editora: ") ?? "";
+  const editoraEndereco: string = prompt("Endereço da Editora: ") ?? "";
+  const editora: Editora = new Editora({nome: editoraNome, endereco: editoraEndereco})
   const edicao: number = perguntarEdicao();
   return new Revista({ nome, descricao, editora, edicao });
 }

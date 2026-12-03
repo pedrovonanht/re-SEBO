@@ -4,6 +4,7 @@ import { Conta } from "./conta.ts";
 import Livro from "./livro.ts";
 import Revista from "./revista.ts";
 import type { Item } from "./item.ts";
+import Editora from "./editora.ts";
 
 interface AnuncioPersistido {
     id: number;
@@ -30,7 +31,7 @@ interface LivroPersistido extends ItemPersistidoBase {
 
 interface RevistaPersistida extends ItemPersistidoBase {
     tipo: "Revista";
-    editora: string;
+    editora: Editora;
     edicao: number;
 }
 
@@ -99,6 +100,7 @@ export class CarregadorApi {
     }
 
     private static recriarItem(item: ItemPersistido): Item {
+        
         switch (item.tipo) {
             case "Livro":
                 return new Livro({
@@ -110,12 +112,12 @@ export class CarregadorApi {
                         nascimento: new Date(autor._nascimento),
                     })),
                 });
-            case "Revista":
+                case "Revista":
                 return new Revista({
                     id: Number(item.id),
                     nome: item.nome,
                     descricao: item.descricao,
-                    editora: item.editora,
+                    editora: new Editora({nome: item.editora._nome, endereco: item.editora.endereco}),
                     edicao: item.edicao,
                 });
         }

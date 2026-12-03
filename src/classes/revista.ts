@@ -1,10 +1,11 @@
+import Editora from "./editora.ts";
 import { Item, type ItemDados } from "./item.ts";
 
 export default class Revista extends Item {
-    private _editora: string;
+    private _editora: Editora;
     private _edicao: number;
 
-    constructor(dados: ItemDados & { editora: string; edicao: number }) {
+    constructor(dados: ItemDados & { editora: Editora; edicao: number }) {
         super(dados);
         this.validaEdicao(dados.edicao);
         this._editora = dados.editora;
@@ -35,7 +36,7 @@ export default class Revista extends Item {
     }
 
     public creditos(): string {
-        return `${this._editora}, ed. ${this._edicao}`;
+        return `${this._editora.nome}, ed. ${this._edicao}`;
     }
 
     public override resumo(): string {

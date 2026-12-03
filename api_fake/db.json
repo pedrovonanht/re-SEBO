@@ -10,6 +10,72 @@
       "ativo": true,
       "desconto": 0,
       "vendido": false
+    },
+    {
+      "id": 2,
+      "nome": "Recreio",
+      "dono": 1,
+      "item": 2,
+      "preco": 89,
+      "qualidade": "Excelente",
+      "ativo": true,
+      "desconto": 0,
+      "vendido": false
+    },
+    {
+      "id": 3,
+      "nome": "sim",
+      "dono": 1,
+      "item": 3,
+      "preco": 89,
+      "qualidade": "Excelente",
+      "ativo": true,
+      "desconto": 0,
+      "vendido": false
+    },
+    {
+      "id": 4,
+      "nome": "Copa do mundo",
+      "dono": 1,
+      "item": 4,
+      "preco": 89,
+      "qualidade": "Excelente",
+      "ativo": true,
+      "desconto": 0,
+      "vendido": false
+    },
+    {
+      "id": 5,
+      "nome": "Copa do mundo 2",
+      "dono": 1,
+      "item": 5,
+      "preco": 89,
+      "qualidade": "Excelente",
+      "ativo": true,
+      "desconto": 0,
+      "vendido": false
+    },
+    {
+      "id": 6,
+      "nome": "LOTR",
+      "dono": 1,
+      "item": 6,
+      "preco": 89,
+      "qualidade": "Excelente",
+      "ativo": true,
+      "desconto": 0,
+      "vendido": false
+    },
+    {
+      "id": 7,
+      "nome": "recreio",
+      "dono": 1,
+      "item": 1,
+      "preco": 89,
+      "qualidade": "Excelente",
+      "ativo": true,
+      "desconto": 0,
+      "vendido": false
     }
   ],
   "contas": [
@@ -25,10 +91,13 @@
     {
       "id": 1,
       "tipo": "Revista",
-      "nome": "pedro",
-      "descricao": "10",
-      "editora": "eu",
-      "edicao": 1
+      "nome": "recreio",
+      "descricao": "infantil",
+      "editora": {
+        "_nome": "recreio",
+        "_endereco": "brasil"
+      },
+      "edicao": 10
     }
   ]
 }
